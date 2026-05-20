@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art with Love — Handcrafted Art & Gifts from Lebanon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rose:   #c9848a;
+      --blush:  #f0d5d7;
+      --pale:   #fdf0f1;
+      --cream:  #fdf5f0;
+      --dark:   #3d2b2b;
+      --muted:  #9a7878;
+      --sage:   #8a9e88;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ─── ANNOUNCEMENT BAR ─────────────────────────────── */
+    .ann-bar {
+      background: var(--dark);
+      color: rgba(253,245,240,.85);
+      text-align: center;
+      padding: 11px 16px;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .ann-bar a {
+      color: var(--rose);
+      text-decoration: none;
+      margin-left: 6px;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    .ann-bar a:hover { border-color: var(--rose); }
+
+    /* ─── NAV ──────────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(253,245,240,.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,132,138,.15);
+    }
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 48px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo img { height: 58px; width: auto; display: block; }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      margin: 0; padding: 0;
+    }
+    .nav-links a {
+      font-size: .71rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--dark);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--rose);
+      transition: width .3s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after { width: 100%; }
+    .nav-links a:focus-visible { outline: none; }
+
+    .nav-icons { display: flex; align-items: center; gap: 6px; }
+
+    .icon-btn {
+      width: 38px; height: 38px;
+      background: none; border: none;
+      cursor: pointer;
+      color: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .icon-btn:hover  { background: var(--blush); color: var(--rose); }
+    .icon-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .icon-btn:active { transform: scale(.93); }
+
+    .cart-wrap { position: relative; }
+    .cart-badge {
+      position: absolute;
+      top: 2px; right: 2px;
+      background: var(--rose); color: #fff;
+      font-size: .55rem; font-weight: 700;
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+
+    .hamburger { display: none; }
+
+    /* mobile nav */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--cream);
+      border-bottom: 1px solid var(--blush);
+      padding: 0;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 14px 24px;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--dark);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(240,213,215,.5);
+      transition: background .2s, color .2s;
+    }
+    .mobile-nav a:hover { background: var(--pale); color: var(--rose); }
+
+    /* ─── HERO ─────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 40px 80px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 38%, rgba(233,176,182,.5) 0%, transparent 52%),
+        radial-gradient(ellipse at 82% 22%, rgba(240,213,215,.4) 0%, transparent 48%),
+        radial-gradient(ellipse at 52% 82%, rgba(201,132,138,.22) 0%, transparent 42%),
+        radial-gradient(ellipse at 65% 55%, rgba(253,240,241,.7) 0%, transparent 38%),
+        var(--cream);
+    }
+
+    /* grain overlay */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+      background-size: 300px 300px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* decorative blobs */
+    .hero-blob {
+      position: absolute;
+      border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-blob-1 {
+      width: 520px; height: 420px;
+      background: radial-gradient(ellipse, rgba(233,176,182,.28), transparent 70%);
+      top: 5%; left: -8%;
+      filter: blur(30px);
+    }
+    .hero-blob-2 {
+      width: 420px; height: 360px;
+      background: radial-gradient(ellipse, rgba(201,132,138,.18), transparent 70%);
+      bottom: 8%; right: -6%;
+      filter: blur(30px);
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-logo {
+      width: 260px; height: auto;
+      margin-bottom: 36px;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 4px 24px rgba(201,132,138,.25));
+    }
+
+    .hero-eyebrow {
+      font-size: .69rem;
+      font-weight: 500;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--rose);
+      opacity: .5;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6.5vw, 6rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      color: var(--dark);
+      margin-bottom: 22px;
+    }
+    .hero-title em { font-style: italic; color: var(--rose); }
+
+    .hero-sub {
+      font-size: .92rem;
+      font-weight: 300;
+      letter-spacing: .04em;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 460px;
+      margin: 0 auto 52px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── BUTTONS ──────────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--dark);
+      color: var(--cream);
+      padding: 15px 38px;
+      font-family: 'Jost', sans-serif;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background .25s, transform .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .btn-primary:hover  { background: var(--rose); transform: translateY(-3px); }
+    .btn-primary:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .btn-primary:active { transform: translateY(-1px) scale(.98); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      color: var(--dark);
+      padding: 14px 38px;
+      font-family: 'Jost', sans-serif;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1.5px solid rgba(61,43,43,.28);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color .25s, color .25s, transform .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .btn-outline:hover  { border-color: var(--rose); color: var(--rose); transform: translateY(-3px); }
+    .btn-outline:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .btn-outline:active { transform: translateY(-1px) scale(.98); }
+
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+      animation: bobble 2.2s ease-in-out infinite;
+    }
+    .scroll-cue span {
+      font-size: .62rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    @keyframes bobble {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ─── MARQUEE ──────────────────────────────────────── */
+    .marquee-wrap {
+      background: var(--dark);
+      padding: 15px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      padding: 0 44px;
+      white-space: nowrap;
+      font-size: .68rem;
+      font-weight: 400;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(253,245,240,.82);
+    }
+    .mdot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--rose);
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION SHELL ─────────────────────────────────── */
+    .section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 104px 48px;
+    }
+    .section-label {
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      color: var(--dark);
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+
+    /* ─── TRUST BAR ─────────────────────────────────────── */
+    .trust-bar {
+      background: var(--pale);
+      border-top: 1px solid var(--blush);
+      border-bottom: 1px solid var(--blush);
+    }
+    .trust-bar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 36px 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .trust-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--rose);
+    }
+    .trust-label {
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+    .trust-sub {
+      font-size: .72rem;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    /* ─── CATEGORIES ─────────────────────────────────────── */
+    .cat-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+    .view-all {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rose);
+      padding-bottom: 2px;
+      transition: opacity .2s;
+    }
+    .view-all:hover { opacity: .7; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .cat-card {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      aspect-ratio: 4/3;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .cat-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .65s cubic-bezier(.25,.46,.45,.94);
+    }
+    .cat-card:hover img,
+    .cat-card:focus-visible img { transform: scale(1.09); }
+    .cat-card:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+    .cat-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top,
+        rgba(61,43,43,.78) 0%,
+        rgba(61,43,43,.18) 52%,
+        transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 26px;
+      transition: background .35s;
+    }
+    .cat-card:hover .cat-overlay {
+      background: linear-gradient(to top,
+        rgba(61,43,43,.88) 0%,
+        rgba(61,43,43,.3) 52%,
+        rgba(61,43,43,.06) 100%);
+    }
+    .cat-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 7px;
+      line-height: 1.1;
+    }
+    .cat-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cat-count {
+      font-size: .66rem;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.72);
+    }
+    .cat-arrow {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.18);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      transition: background .25s, transform .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .cat-card:hover .cat-arrow {
+      background: var(--rose);
+      transform: translateX(4px);
+    }
+
+    /* ─── PRODUCTS ───────────────────────────────────────── */
+    .prod-section { background: #fff; }
+    .prod-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 104px 48px;
+    }
+    .prod-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px;
+    }
+
+    .prod-card {
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(240,213,215,.6);
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+      box-shadow:
+        0 2px 4px rgba(201,132,138,.05),
+        0 6px 18px rgba(61,43,43,.05);
+    }
+    .prod-card:hover {
+      transform: translateY(-7px);
+      box-shadow:
+        0 4px 8px rgba(201,132,138,.1),
+        0 16px 40px rgba(61,43,43,.11),
+        0 32px 56px rgba(61,43,43,.05);
+    }
+
+    .prod-img-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--pale);
+    }
+    .prod-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .55s cubic-bezier(.25,.46,.45,.94);
+    }
+    .prod-card:hover .prod-img-wrap img { transform: scale(1.07); }
+
+    .prod-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-size: .58rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+    .badge-best   { background: var(--dark);  color: var(--cream); }
+    .badge-new    { background: var(--rose);  color: #fff; }
+    .badge-custom { background: var(--sage);  color: #fff; }
+
+    .prod-wish {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,.92);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      opacity: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      transition: opacity .25s, transform .25s, background .2s, color .2s;
+    }
+    .prod-card:hover .prod-wish { opacity: 1; }
+    .prod-wish:hover  { background: var(--blush); color: var(--rose); transform: scale(1.12); }
+    .prod-wish:active { transform: scale(.94); }
+    .prod-wish:focus-visible { outline: 2px solid var(--rose); opacity: 1; }
+
+    .prod-info { padding: 18px 20px 20px; }
+    .prod-cat {
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+    .prod-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .prod-desc {
+      font-size: .75rem;
+      font-weight: 300;
+      color: var(--muted);
+    }
+    .prod-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--blush);
+    }
+    .prod-price {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .btn-cart {
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      padding: 9px 18px;
+      font-family: 'Jost', sans-serif;
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background .22s, transform .2s cubic-bezier(.34,1.56,.64,1);
+    }
+    .btn-cart:hover  { background: var(--rose); transform: scale(1.04); }
+    .btn-cart:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .btn-cart:active { transform: scale(.96); }
+
+    /* ─── CUSTOM ORDER BANNER ────────────────────────────── */
+    .custom-banner {
+      background: var(--dark);
+      padding: 108px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .custom-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 50%, rgba(201,132,138,.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 50%, rgba(201,132,138,.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .custom-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .custom-label {
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+    .custom-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -.025em;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .custom-title em { font-style: italic; color: var(--rose); }
+    .custom-sub {
+      font-size: .88rem;
+      font-weight: 300;
+      color: rgba(253,245,240,.6);
+      line-height: 1.85;
+      margin-bottom: 44px;
+    }
+    .custom-ctas {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(253,245,240,.65);
+      font-family: 'Jost', sans-serif;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .btn-ghost:hover { color: #fff; }
+    .btn-ghost:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+    /* ─── PROCESS ────────────────────────────────────────── */
+    .process-section { background: var(--pale); }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+    }
+    .process-step { text-align: center; }
+    .process-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--blush);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .process-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      color: var(--rose);
+    }
+    .process-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .process-desc {
+      font-size: .8rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-imgs { position: relative; }
+    .about-img-main {
+      width: 100%;
+      border-radius: 4px;
+      display: block;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -28px; right: -28px;
+      width: 55%;
+      border-radius: 4px;
+      border: 6px solid var(--cream);
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      box-shadow: 0 8px 32px rgba(61,43,43,.12);
+    }
+    .about-body {
+      font-size: .88rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.95;
+      margin: 20px 0 32px;
+    }
+    .about-stats {
+      display: flex;
+      gap: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--blush);
+      margin-top: 8px;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.7rem;
+      font-weight: 300;
+      color: var(--rose);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-lbl {
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────── */
+    .testi-section { background: var(--dark); }
+    .testi-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 104px 48px;
+    }
+    .testi-label {
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--rose);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .testi-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      color: var(--cream);
+      text-align: center;
+      letter-spacing: -.02em;
+      margin-bottom: 56px;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testi-card {
+      background: rgba(253,245,240,.06);
+      border: 1px solid rgba(240,213,215,.12);
+      border-radius: 4px;
+      padding: 32px;
+    }
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+    .star { color: var(--rose); font-size: 1rem; }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(253,245,240,.85);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .testi-author {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+    .testi-city {
+      font-size: .7rem;
+      font-weight: 300;
+      color: rgba(253,245,240,.4);
+      margin-top: 2px;
+    }
+
+    /* ─── NEWSLETTER ─────────────────────────────────────── */
+    .news-section { background: var(--pale); }
+    .news-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 88px 48px;
+      text-align: center;
+    }
+    .news-form {
+      display: flex;
+      margin-top: 32px;
+    }
+    .news-input {
+      flex: 1;
+      padding: 15px 20px;
+      font-family: 'Jost', sans-serif;
+      font-size: .84rem;
+      font-weight: 300;
+      border: 1.5px solid var(--blush);
+      border-right: none;
+      border-radius: 2px 0 0 2px;
+      background: #fff;
+      color: var(--dark);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .news-input:focus { border-color: var(--rose); }
+    .news-input::placeholder { color: var(--muted); }
+    .news-btn {
+      padding: 15px 30px;
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 0 2px 2px 0;
+      cursor: pointer;
+      transition: background .22s;
+    }
+    .news-btn:hover { background: var(--rose); }
+    .news-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .news-btn:active { transform: scale(.98); }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    .footer { background: var(--dark); }
+    .footer-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 72px 48px 52px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.6fr;
+      gap: 52px;
+      border-bottom: 1px solid rgba(253,245,240,.08);
+    }
+
+    .footer-brand-logo {
+      height: 54px; width: auto;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .footer-brand-desc {
+      font-size: .82rem;
+      font-weight: 300;
+      color: rgba(253,245,240,.6);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+    .footer-socials { display: flex; gap: 10px; }
+    .soc-btn {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(253,245,240,.18);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(253,245,240,.6);
+      text-decoration: none;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .soc-btn:hover { border-color: var(--rose); color: var(--rose); background: rgba(201,132,138,.1); }
+    .soc-btn:focus-visible { outline: 2px solid var(--rose); }
+
+    .footer-col-title {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 22px;
+    }
+    .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+    .footer-links a {
+      font-size: .82rem;
+      font-weight: 300;
+      color: rgba(253,245,240,.55);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--rose); }
+    .footer-links a:focus-visible { outline: 2px solid var(--rose); }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: .82rem;
+      font-weight: 300;
+      color: rgba(253,245,240,.55);
+      line-height: 1.55;
+    }
+    .contact-row svg { flex-shrink: 0; margin-top: 2px; }
+    .contact-rose { color: var(--rose); }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .7rem;
+      color: rgba(253,245,240,.35);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 1200px) {
+      .prod-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 52px; }
+      .about-imgs { max-width: 520px; margin: 0 auto; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .trust-bar-inner { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-inner { padding: 0 20px; }
+      .section { padding: 64px 20px; }
+      .prod-inner { padding: 64px 20px; }
+      .custom-banner { padding: 72px 20px; }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .about-img-accent { display: none; }
+      .about-stats { gap: 24px; }
+      .footer-main { grid-template-columns: 1fr; gap: 36px; padding: 52px 20px 36px; }
+      .footer-bottom { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+      .news-inner { padding: 64px 20px; }
+      .trust-bar-inner { grid-template-columns: 1fr 1fr; padding: 28px 20px; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .prod-grid { grid-template-columns: 1fr; }
+      .news-form { flex-direction: column; }
+      .news-input { border-right: 1.5px solid var(--blush); border-bottom: none; border-radius: 2px 2px 0 0; }
+      .news-btn { border-radius: 0 0 2px 2px; }
+      .trust-bar-inner { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .about-stats { flex-direction: column; gap: 20px; }
+      .hero-logo { width: 200px; }
+    }
+
+    /* ─── FADE-IN ANIMATION ──────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content > * {
+      animation: fadeUp .7s ease both;
+    }
+    .hero-content > *:nth-child(1) { animation-delay: .1s; }
+    .hero-content > *:nth-child(2) { animation-delay: .25s; }
+    .hero-content > *:nth-child(3) { animation-delay: .4s; }
+    .hero-content > *:nth-child(4) { animation-delay: .55s; }
+    .hero-content > *:nth-child(5) { animation-delay: .7s; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     ANNOUNCEMENT BAR
+══════════════════════════════════════════════════════════ -->
+<div class="ann-bar">
+  Free shipping on orders above $50 &nbsp;·&nbsp; Custom orders welcome &nbsp;·&nbsp; Handcrafted in Lebanon
+  <a href="#">Shop Now →</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Art with Love — Home">
+      <img src="screenshots/logo.jpg" alt="Art with Love">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#custom">Custom Orders</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Wishlist">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+      <div class="cart-wrap">
+        <button class="icon-btn" aria-label="Cart (3 items)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </button>
+        <div class="cart-badge" aria-hidden="true">3</div>
+      </div>
+      <button class="icon-btn hamburger" aria-label="Open menu" id="ham-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="3" y1="6"  x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#collections">Collections</a>
+    <a href="#custom">Custom Orders</a>
+    <a href="#about">About</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+
+  <div class="hero-content">
+    <img src="screenshots/logo.jpg" alt="Art with Love" class="hero-logo">
+
+    <p class="hero-eyebrow">Handcrafted · Lebanon</p>
+
+    <h1 class="hero-title">
+      Paintings that<br>tell <em>your story</em>
+    </h1>
+
+    <p class="hero-sub">
+      Every piece is painted by hand — with intention, care, and love.<br>
+      Custom orders welcome, from coasters to canvases.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#shop" class="btn-primary">
+        Shop Collection
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a href="#custom" class="btn-outline">Request Custom Order</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MARQUEE
+══════════════════════════════════════════════════════════ -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-item">
+      <span>Hand Painted</span><div class="mdot"></div>
+      <span>Made with Love</span><div class="mdot"></div>
+      <span>Custom Orders</span><div class="mdot"></div>
+      <span>Handcrafted in Lebanon</span><div class="mdot"></div>
+      <span>Free Shipping Above $50</span><div class="mdot"></div>
+      <span>One of a Kind</span><div class="mdot"></div>
+      <span>Artisan Made</span><div class="mdot"></div>
+      <span>Perfect Gifts</span><div class="mdot"></div>
+    </div>
+    <div class="marquee-item" aria-hidden="true">
+      <span>Hand Painted</span><div class="mdot"></div>
+      <span>Made with Love</span><div class="mdot"></div>
+      <span>Custom Orders</span><div class="mdot"></div>
+      <span>Handcrafted in Lebanon</span><div class="mdot"></div>
+      <span>Free Shipping Above $50</span><div class="mdot"></div>
+      <span>One of a Kind</span><div class="mdot"></div>
+      <span>Artisan Made</span><div class="mdot"></div>
+      <span>Perfect Gifts</span><div class="mdot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TRUST BAR
+══════════════════════════════════════════════════════════ -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M5 12l5 5L20 7"/>
+        </svg>
+      </div>
+      <div>
+        <div class="trust-label">100% Handmade</div>
+        <div class="trust-sub">Every piece painted by hand</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="trust-label">Nationwide Delivery</div>
+        <div class="trust-sub">Ships all across Lebanon</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="trust-label">Made with Love</div>
+        <div class="trust-sub">Personal care in every order</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="trust-label">Made to Order</div>
+        <div class="trust-sub">Custom & personalized pieces</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CATEGORIES
+══════════════════════════════════════════════════════════ -->
+<section id="collections" class="section">
+  <div class="cat-header">
+    <div>
+      <p class="section-label">Browse by Category</p>
+      <h2 class="section-title">Shop Our <em>Collections</em></h2>
+    </div>
+    <a href="#" class="view-all">View All</a>
+  </div>
+
+  <div class="cat-grid">
+    <!-- Coasters -->
+    <a href="#" class="cat-card" aria-label="Shop Coasters">
+      <img src="https://placehold.co/600x450/f0d5d7/c9848a?text=Coasters" alt="Hand-painted coasters">
+      <div class="cat-overlay">
+        <div class="cat-name">Coasters</div>
+        <div class="cat-meta">
+          <span class="cat-count">12 Items</span>
+          <div class="cat-arrow">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Wooden Trays -->
+    <a href="#" class="cat-card" aria-label="Shop Wooden Trays">
+      <img src="https://placehold.co/600x450/f5e0d0/c9848a?text=Wooden+Trays" alt="Hand-painted wooden trays">
+      <div class="cat-overlay">
+        <div class="cat-name">Wooden Trays</div>
+        <div class="cat-meta">
+          <span class="cat-count">8 Items</span>
+          <div class="cat-arrow">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Gift Boxes -->
+    <a href="#" class="cat-card" aria-label="Shop Gift Boxes">
+      <img src="https://placehold.co/600x450/ead8ea/c9848a?text=Gift+Boxes" alt="Hand-painted gift boxes">
+      <div class="cat-overlay">
+        <div class="cat-name">Gift Boxes</div>
+        <div class="cat-meta">
+          <span class="cat-count">6 Items</span>
+          <div class="cat-arrow">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Canvas Art -->
+    <a href="#" class="cat-card" aria-label="Shop Canvas Art">
+      <img src="https://placehold.co/600x450/d8e8d8/c9848a?text=Canvas+Art" alt="Canvas paintings">
+      <div class="cat-overlay">
+        <div class="cat-name">Canvas Art</div>
+        <div class="cat-meta">
+          <span class="cat-count">15 Items</span>
+          <div class="cat-arrow">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Christmas -->
+    <a href="#" class="cat-card" aria-label="Shop Christmas Collection">
+      <img src="https://placehold.co/600x450/f0e0c8/c9848a?text=Christmas+Collection" alt="Christmas ornaments and gifts">
+      <div class="cat-overlay">
+        <div class="cat-name">Christmas</div>
+        <div class="cat-meta">
+          <span class="cat-count">20 Items</span>
+          <div class="cat-arrow">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Mini Art Cards -->
+    <a href="#" class="cat-card" aria-label="Shop Mini Art Cards">
+      <img src="https://placehold.co/600x450/e8e0d5/c9848a?text=Mini+Art+Cards" alt="Mini art cards">
+      <div class="cat-overlay">
+        <div class="cat-name">Mini Art Cards</div>
+        <div class="cat-meta">
+          <span class="cat-count">18 Items</span>
+          <div class="cat-arrow">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURED PRODUCTS
+══════════════════════════════════════════════════════════ -->
+<section id="shop" class="prod-section">
+  <div class="prod-inner">
+    <div class="prod-header">
+      <div>
+        <p class="section-label">Handcrafted with Love</p>
+        <h2 class="section-title">Featured <em>Pieces</em></h2>
+      </div>
+      <a href="#" class="btn-outline" style="flex-shrink:0;">View All Products</a>
+    </div>
+
+    <div class="prod-grid">
+
+      <!-- 1 -->
+      <article class="prod-card">
+        <div class="prod-img-wrap">
+          <img src="https://placehold.co/600x600/f0d5d7/c9848a?text=Cedar+Coasters" alt="Cedar & Culture Coaster Set">
+          <span class="prod-badge badge-best">Bestseller</span>
+          <button class="prod-wish" aria-label="Add to wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat">Coasters</p>
+          <p class="prod-name">Cedar & Culture Coaster Set</p>
+          <p class="prod-desc">Set of 4 · Lebanese Landmarks</p>
+          <div class="prod-footer">
+            <span class="prod-price">$28</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="prod-card">
+        <div class="prod-img-wrap">
+          <img src="https://placehold.co/600x600/fde8e8/c9848a?text=Pink+Magnolia+Tray" alt="Pink Magnolia Wooden Tray">
+          <span class="prod-badge badge-new">New</span>
+          <button class="prod-wish" aria-label="Add to wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat">Wooden Trays</p>
+          <p class="prod-name">Pink Magnolia Wooden Tray</p>
+          <p class="prod-desc">Large · Floral Design</p>
+          <div class="prod-footer">
+            <span class="prod-price">$45</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="prod-card">
+        <div class="prod-img-wrap">
+          <img src="https://placehold.co/600x600/e8d0d5/c9848a?text=Custom+Canvas" alt="Custom Name Canvas Painting">
+          <span class="prod-badge badge-custom">Custom</span>
+          <button class="prod-wish" aria-label="Add to wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat">Canvas Art</p>
+          <p class="prod-name">Custom Name Canvas Painting</p>
+          <p class="prod-desc">Personalized · Made to Order</p>
+          <div class="prod-footer">
+            <span class="prod-price">From $55</span>
+            <button class="btn-cart">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="prod-card">
+        <div class="prod-img-wrap">
+          <img src="https://placehold.co/600x600/f5e8d5/c9848a?text=Snow+Globe" alt="Christmas Snow Globe Ornament">
+          <button class="prod-wish" aria-label="Add to wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat">Christmas</p>
+          <p class="prod-name">Snow Globe Christmas Ornament</p>
+          <p class="prod-desc">Hand-painted · Unique Design</p>
+          <div class="prod-footer">
+            <span class="prod-price">$22</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="prod-card">
+        <div class="prod-img-wrap">
+          <img src="https://placehold.co/600x600/fde0e0/c9848a?text=Rose+Garden+Tray" alt="Rose Garden Tea Tray">
+          <span class="prod-badge badge-new">New</span>
+          <button class="prod-wish" aria-label="Add to wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat">Wooden Trays</p>
+          <p class="prod-name">Rose Garden Tea Tray</p>
+          <p class="prod-desc">Extra Large · Premium Finish</p>
+          <div class="prod-footer">
+            <span class="prod-price">$65</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="prod-card">
+        <div class="prod-img-wrap">
+          <img src="https://placehold.co/600x600/d5dff0/c9848a?text=Beirut+Coasters" alt="Beirut Skyline Coaster Set">
+          <span class="prod-badge badge-best">Bestseller</span>
+          <button class="prod-wish" aria-label="Add to wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat">Coasters</p>
+          <p class="prod-name">Beirut Skyline Coaster Set</p>
+          <p class="prod-desc">Set of 4 · Lebanese Landmarks</p>
+          <div class="prod-footer">
+            <span class="prod-price">$32</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="prod-card">
+        <div class="prod-img-wrap">
+          <img src="https://placehold.co/600x600/f0d8c8/c9848a?text=Gift+Box" alt="Custom Hand-painted Gift Box">
+          <span class="prod-badge badge-custom">Custom</span>
+          <button class="prod-wish" aria-label="Add to wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat">Gift Boxes</p>
+          <p class="prod-name">Hand-painted Custom Gift Box</p>
+          <p class="prod-desc">Personalized · Perfect Gift</p>
+          <div class="prod-footer">
+            <span class="prod-price">$38</span>
+            <button class="btn-cart">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="prod-card">
+        <div class="prod-img-wrap">
+          <img src="https://placehold.co/600x600/d8e8d5/c9848a?text=Abstract+Florals" alt="Abstract Florals Canvas">
+          <button class="prod-wish" aria-label="Add to wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="prod-info">
+          <p class="prod-cat">Canvas Art</p>
+          <p class="prod-name">Abstract Florals Canvas</p>
+          <p class="prod-desc">30×40 cm · Acrylic on Canvas</p>
+          <div class="prod-footer">
+            <span class="prod-price">$55</span>
+            <button class="btn-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CUSTOM ORDER BANNER
+══════════════════════════════════════════════════════════ -->
+<section id="custom" class="custom-banner">
+  <div class="custom-inner">
+    <p class="custom-label">Bespoke & Personal</p>
+    <h2 class="custom-title">Something made<br>just <em>for you</em></h2>
+    <p class="custom-sub">
+      From birthday gifts to wedding favors — every custom piece is painted by hand with your vision in mind.
+      Share your idea and let's bring it to life together.
+    </p>
+    <div class="custom-ctas">
+      <a href="#" class="btn-primary" style="background:var(--rose);">
+        Start Your Custom Order
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#" class="btn-ghost">
+        View Portfolio
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PROCESS
+══════════════════════════════════════════════════════════ -->
+<section class="process-section">
+  <div class="section">
+    <p class="section-label" style="text-align:center">How It Works</p>
+    <h2 class="section-title" style="text-align:center;margin:0 auto 0;max-width:520px">
+      Your custom order, <em>step by step</em>
+    </h2>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="process-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div class="process-num">01</div>
+        <div class="process-name">Share Your Vision</div>
+        <p class="process-desc">Tell us what you have in mind — theme, size, occasion, and any special details.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <div class="process-num">02</div>
+        <div class="process-name">We Design & Paint</div>
+        <p class="process-desc">Your piece is sketched, approved, and carefully painted by hand just for you.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+          </svg>
+        </div>
+        <div class="process-num">03</div>
+        <div class="process-name">Packaged with Care</div>
+        <p class="process-desc">Every piece is wrapped beautifully, ready to gift or keep forever.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M5 12l5 5L20 7"/>
+          </svg>
+        </div>
+        <div class="process-num">04</div>
+        <div class="process-name">Delivered to You</div>
+        <p class="process-desc">Shipped across Lebanon — or picked up directly if you're nearby.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════════ -->
+<section id="about" class="section">
+  <div class="about-grid">
+    <div class="about-imgs">
+      <img src="https://placehold.co/560x680/f0d5d7/c9848a?text=Art+with+Love+Studio" alt="Art with Love studio" class="about-img-main">
+      <img src="https://placehold.co/320x240/f5e0e0/c9848a?text=Hand+Painting+Process" alt="Hand painting process" class="about-img-accent">
+    </div>
+    <div>
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Where passion<br>meets <em>craft</em></h2>
+      <p class="about-body">
+        Art with Love was born from a deep love of painting and a desire to bring handcrafted beauty into everyday life. Based in Lebanon, we create one-of-a-kind pieces that celebrate culture, nature, and the personal stories of those who own them.
+        <br><br>
+        Every brush stroke is intentional. Every color chosen with care. Whether it's a set of coasters featuring Beirut's iconic landmarks or a custom canvas painted to mark a special occasion — each piece carries a piece of our heart.
+      </p>
+      <a href="#" class="btn-primary">Meet the Artist</a>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">195+</div>
+          <div class="stat-lbl">Pieces Created</div>
+        </div>
+        <div>
+          <div class="stat-num">626+</div>
+          <div class="stat-lbl">Happy Customers</div>
+        </div>
+        <div>
+          <div class="stat-num">5★</div>
+          <div class="stat-lbl">Average Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════════ -->
+<section class="testi-section">
+  <div class="testi-inner">
+    <p class="testi-label">Customer Love</p>
+    <h2 class="testi-title">What our customers say</h2>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">"The coaster set I ordered exceeded every expectation. The detail on the Lebanese cedar is breathtaking. Will definitely be ordering again!"</p>
+        <div class="testi-author">Sarah K.</div>
+        <div class="testi-city">Beirut, Lebanon</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">"I gifted the custom tray to my mother for her birthday and she cried. The quality and the personal touch make it truly priceless."</p>
+        <div class="testi-author">Maya T.</div>
+        <div class="testi-city">Jounieh, Lebanon</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">"Ordered wedding favors — 30 custom ornaments — and every single one was perfect. The communication was seamless and delivery was right on time."</p>
+        <div class="testi-author">Lara M.</div>
+        <div class="testi-city">Baabda, Lebanon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     NEWSLETTER
+══════════════════════════════════════════════════════════ -->
+<section class="news-section">
+  <div class="news-inner">
+    <p class="section-label">Stay in the Loop</p>
+    <h2 class="section-title" style="font-size:2rem;margin-bottom:10px;">New pieces &amp; exclusive offers</h2>
+    <p style="font-size:.84rem;font-weight:300;color:var(--muted);line-height:1.8;">Subscribe to get early access to new collections and seasonal drops.</p>
+    <form class="news-form" onsubmit="return false;">
+      <input type="email" class="news-input" placeholder="Your email address" aria-label="Email address">
+      <button type="submit" class="news-btn">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-main">
+
+    <div>
+      <div style="background:var(--cream);display:inline-block;padding:8px 14px;border-radius:4px;margin-bottom:20px;">
+        <img src="screenshots/logo.jpg" alt="Art with Love" class="footer-brand-logo" style="margin-bottom:0;">
+      </div>
+      <p class="footer-brand-desc">
+        Handcrafted art made with love in Lebanon. Unique, personalized pieces for every occasion — from coasters to custom canvases.
+      </p>
+      <div class="footer-socials">
+        <a href="#" class="soc-btn" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="soc-btn" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" class="soc-btn" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <a href="#" class="soc-btn" aria-label="TikTok">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="footer-col-title">Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop All</a></li>
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">Custom Orders</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-col-title">Categories</h4>
+      <ul class="footer-links">
+        <li><a href="#">Coasters</a></li>
+        <li><a href="#">Wooden Trays</a></li>
+        <li><a href="#">Gift Boxes</a></li>
+        <li><a href="#">Canvas Art</a></li>
+        <li><a href="#">Christmas</a></li>
+        <li><a href="#">Mini Art Cards</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-col-title">Get in Touch</h4>
+      <div class="contact-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        </svg>
+        <span>DM us on Instagram<br><span class="contact-rose">@artwithlove.lb</span></span>
+      </div>
+      <div class="contact-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <span>artwithlove.lb@gmail.com</span>
+      </div>
+      <div class="contact-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Lebanon · Delivery Nationwide</span>
+      </div>
+
+      <div style="margin-top:24px;padding:16px;background:rgba(201,132,138,.1);border-radius:4px;border:1px solid rgba(201,132,138,.2);">
+        <div style="font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:6px;">Order Hours</div>
+        <div style="font-size:.8rem;font-weight:300;color:rgba(253,245,240,.6);line-height:1.7;">
+          Mon – Sat: 9 AM – 9 PM<br>
+          Sunday: By appointment
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Art with Love. All rights reserved.</span>
+    <span>Made with ♥ in Lebanon</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const hamBtn = document.getElementById('ham-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  hamBtn?.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+    const isOpen = mobileNav.classList.contains('open');
+    hamBtn.setAttribute('aria-expanded', isOpen);
+    hamBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
+
+  // Close mobile menu on link click
+  mobileNav?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileNav.classList.remove('open'));
+  });
+
+  // Wishlist toggle (heart fill)
+  document.querySelectorAll('.prod-wish').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const svg = this.querySelector('svg path');
+      const filled = this.dataset.liked === 'true';
+      if (filled) {
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        this.dataset.liked = 'false';
+      } else {
+        svg.setAttribute('fill', '#c9848a');
+        svg.setAttribute('stroke', '#c9848a');
+        this.dataset.liked = 'true';
+      }
+    });
+  });
+
+  // Add to cart feedback
+  document.querySelectorAll('.btn-cart').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const original = this.textContent;
+      this.textContent = '✓ Added';
+      this.style.background = '#8a9e88';
+      setTimeout(() => {
+        this.textContent = original;
+        this.style.background = '';
+      }, 1800);
+    });
+  });
+</script>
+
+</body>
+</html>
